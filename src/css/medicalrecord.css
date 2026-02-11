@@ -1,0 +1,182 @@
+/* Main Container */
+.medical-records-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Card Styling */
+.medical-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.medical-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Header Styling */
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.card-header p {
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* Table Styling */
+.table-container {
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.medical-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.medical-table th {
+  background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 1rem;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+.medical-table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+/* Row Animation */
+.table-row {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover Effects */
+.table-row:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.005);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Special Cell Styling */
+.patient-cell {
+  font-weight: 600;
+  color: #212529;
+}
+
+.prescription-cell {
+  position: relative;
+}
+
+.prescription-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prescription-icon {
+  margin-left: 0.5rem;
+  opacity: 0.7;
+  transition: transform 0.3s ease;
+}
+
+.table-row:hover .prescription-icon {
+  transform: rotate(15deg) scale(1.2);
+  opacity: 1;
+}
+
+/* Diagnosis Tags */
+.diagnosis-tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.diagnosis-hypertension {
+  background-color: #fff0f6;
+  color: #c2255c;
+}
+
+.diagnosis-type-2-diabetes {
+  background-color: #e6fcf5;
+  color: #099268;
+}
+
+.diagnosis-migraine {
+  background-color: #f3f0ff;
+  color: #5f3dc4;
+}
+
+.diagnosis-asthma {
+  background-color: #e7f5ff;
+  color: #1971c2;
+}
+
+.diagnosis-depression {
+  background-color: #fff9db;
+  color: #e67700;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  color: #868e96;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .medical-table th, 
+  .medical-table td {
+    padding: 0.8rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .diagnosis-tag {
+    padding: 0.2rem 0.5rem;
+  }
+  
+  .card-header h2 {
+    font-size: 1.5rem;
+  }
+}

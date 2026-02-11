@@ -1,0 +1,72 @@
+/* nav.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+.custom-navbar {
+    transition: all 0.3s ease;
+    padding: 0.8rem 0;
+}
+
+.custom-navbar:hover {
+    box-shadow: 0 5px 15px #232f66;
+}
+
+.nav-link-custom {
+    position: relative;
+    padding: 0.5rem 1rem;
+    margin: 0 0.2rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link-custom:hover {
+    background-color:  #232f66;
+    transform: translateY(-2px);
+}
+
+.nav-link-custom::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color:  #232f66;
+    transition: all 0.3s ease;
+}
+
+.nav-link-custom:hover::after {
+    width: 70%;
+    left: 15%;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+}
+
+/* Heartbeat animation for the logo */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.navbar-brand svg {
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .nav-link-custom {
+        padding: 0.5rem 0.75rem;
+        margin: 0.25rem 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.5rem !important;
+    }
+}

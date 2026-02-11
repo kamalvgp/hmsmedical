@@ -1,0 +1,123 @@
+:root {
+  --sidebar-bg: #232f66;
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 80px;
+  --accent-color: #ff6b6b;
+  --text-light: #f8f9fa;
+  --transition-speed: 0.3s;
+}
+
+/* Body override */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6f9;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar-bg);
+  height: 100vh;
+  width: var(--sidebar-width);
+  position: fixed;
+  left: 0;
+  top: 0;
+  color: var(--text-light);
+  transition: all var(--transition-speed) ease;
+  z-index: 1000;
+  overflow-y: auto;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header h4 {
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  margin: 5px 15px;
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all var(--transition-speed) ease;
+}
+
+.sidebar-menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.sidebar-menu a.active {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-menu i {
+  font-size: 1.2rem;
+  margin-right: 15px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Menu Colors */
+.menu-dashboard { color: #4ecc93; }
+.menu-patients { color: #f368e0; }
+.menu-doctors { color: #ff9f43; }
+.menu-appointments { color: #0abde3; }
+.menu-medical { color: #5f27cd; }
+.menu-billing { color: #1dd1a1; }
+.menu-logout { color: #ff6b6b; }
+
+/* Sidebar footer */
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Toggle button */
+.toggle-btn {
+  position: fixed;
+  left: var(--sidebar-width);
+  top: 20px;
+  background: #6a11cb;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  z-index: 1001;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Collapsed Sidebar */
+body.sidebar-collapsed .sidebar {
+  width: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .main-content {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .toggle-btn {
+  left: var(--sidebar-collapsed-width);
+}
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  padding: 30px;
+  transition: all var(--transition-speed) ease;
+}
+
+.chart-container {
+  height: 300px;
+}
